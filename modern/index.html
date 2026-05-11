@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Modernized Remory call control surface using the legacy `/sip` and `/call` endpoints."
+    />
+    <title>Remory Modern Call Desk</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="layout">
+      <header class="hero">
+        <p class="eyebrow">Legacy Repo Rebuilder</p>
+        <h1>Remory Modern Call Desk</h1>
+        <p class="lead">A modern control panel that keeps the original WebRTC flow and improves discovery, status visibility, and operator ergonomics.</p>
+      </header>
+
+      <section class="card">
+        <div class="card__header">
+          <h2>Call control</h2>
+          <span id="connectionStatus" class="pill pill--muted">Checking backend…</span>
+        </div>
+
+        <form id="callForm" class="field-grid" novalidate>
+          <label class="field">
+            API base URL
+            <input id="apiBase" value="http://localhost:8000" />
+          </label>
+          <label class="field">
+            Caller name
+            <input id="callerName" value="Peter" />
+          </label>
+          <label class="field">
+            Health probe interval (sec)
+            <input id="probeInterval" type="number" min="2" max="60" value="8" />
+          </label>
+
+          <div class="button-row">
+            <button id="startButton" type="submit">Start session</button>
+            <button id="stopButton" type="button" class="danger" disabled>Stop session</button>
+            <button id="refreshButton" type="button" class="ghost">Refresh status</button>
+            <button id="copyAorButton" type="button" class="ghost" disabled>Copy AOR</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="grid two-up">
+        <div class="card">
+          <h3>Live session details</h3>
+          <dl class="kv">
+            <div>
+              <dt>AOR</dt>
+              <dd><code id="aorValue">Not connected</code></dd>
+            </div>
+            <div>
+              <dt>WSS endpoint</dt>
+              <dd><code id="endpointValue">Not connected</code></dd>
+            </div>
+            <div>
+              <dt>State</dt>
+              <dd><span id="stateValue">idle</span></dd>
+            </div>
+            <div>
+              <dt>Last updated</dt>
+              <dd id="lastUpdated">never</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="card">
+          <h3>Session log</h3>
+          <ul id="eventLog" class="event-log" aria-live="polite"></ul>
+          <button id="clearLog" type="button" class="ghost full-width">Clear log</button>
+        </div>
+      </section>
+
+      <section class="card card--small">
+        <h3>Compatibility map</h3>
+        <p>The modern surface keeps the original `/sip` and `/call` HTTP endpoints and preserves the same run/stop workflow, while improving discoverability and diagnostics.</p>
+        <ul>
+          <li>New UI surfaces: structured status cards, live event log, controls for retries, and one-click copy.</li>
+          <li>Preserved behavior: start session and publish a call request through existing API calls.</li>
+          <li>Extension: quick fault diagnosis when the API is unreachable and periodic backend polling.</li>
+        </ul>
+      </section>
+    </main>
+
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
